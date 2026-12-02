@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume</title>
+  <script>
+    /* 尽早应用主题，避免闪烁 */
+    (function () { try { var m = localStorage.getItem('rt-theme'); if (m) document.documentElement.setAttribute('data-theme', m); } catch (e) {} })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 字体异步加载：加载失败时回落到系统字体，不阻塞渲染 -->
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <!-- 开场 Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-name" id="loaderName"></div>
+    <div class="loader-foot">
+      <span class="mono">Loading portfolio</span>
+      <div class="loader-count"><span id="loaderNum">0</span><small>%</small></div>
+    </div>
+    <div class="loader-bar"><i id="loaderBar"></i></div>
+  </div>
+
+  <!-- 自定义光标 -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"><span class="cursor-label"></span></div>
+    <div class="cursor-xy"></div>
+  </div>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="grid-lines" id="gridLines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav g12" id="nav"></header>
+  <nav class="dots" id="dots" aria-label="章节导航"></nav>
+
+  <main id="app"></main>
+
+  <div class="preview" id="preview" aria-hidden="true"></div>
+  <div class="modal" id="modal" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 打印 / 导出 PDF 专用版面（屏幕上隐藏） -->
+  <section class="print-sheet" id="print-sheet"></section>
+
+  <noscript><p style="padding:40px;font-size:18px">请启用 JavaScript 以查看简历内容。</p></noscript>
+
+  <!-- 第三方动画库（CDN）。加载失败时页面自动降级为静态版本 -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- 本地脚本（普通脚本而非 ES Module，保证双击 file:// 也能运行） -->
+  <script defer src="data/resume.js"></script>
+  <script defer src="js/render.js"></script>
+  <script defer src="js/hero-grid.js"></script>
+  <script defer src="js/cursor.js"></script>
+  <script defer src="js/playground.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
