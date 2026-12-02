@@ -1375,3 +1375,15 @@ html[lang="en"] .hero-title h1 {
     min-width: 28px;
   }
 }
+
+/* ---------------- 防随手盗图与整页复制 ---------------- */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}

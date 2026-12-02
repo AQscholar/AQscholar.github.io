@@ -7,6 +7,7 @@
   var clockTimer = 0;
   var toastTimer = 0;
   var activePreviewIdx = -1;
+  var allowProgrammaticCopy = false;
 
   function showToast(msg) {
     var el = document.getElementById('toast');
@@ -81,10 +82,13 @@
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
+      ta.style.userSelect = 'text';
       document.body.appendChild(ta);
       ta.select();
       var ok = false;
+      allowProgrammaticCopy = true;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      allowProgrammaticCopy = false;
       document.body.removeChild(ta);
       showToast(ok ? L.toastCopied + ' (' + email + ')' : L.toastCopyFail);
     }
@@ -320,6 +324,23 @@
         } else if (e.key === 'Escape') {
           closeModal();
         }
+      });
+
+      /* 温和防盗用：阻止右键菜单保存、拖拽图片与整页选区复制（保留内置复制邮箱按钮可用） */
+      document.addEventListener('contextmenu', function (e) {
+        e.preventDefault();
+      });
+
+      document.addEventListener('dragstart', function (e) {
+        if (e.target && (e.target.tagName === 'IMG' || (e.target.closest && e.target.closest('img')))) {
+          e.preventDefault();
+        }
+      });
+
+      document.addEventListener('copy', function (e) {
+        if (allowProgrammaticCopy) return;
+        e.preventDefault();
+        showToast(RT.L().toastProtectCopy);
       });
     },
 

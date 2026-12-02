@@ -117,6 +117,8 @@
       toastThemeLight: '已切换为亮色主题',
       toastThemeDark: '已切换为暗色主题',
       footerKeys: '按 [G] 开关 12 栏网格辅助线 · [ESC] 关闭弹窗',
+      footerRights: '版权所有 · 未经授权禁止转载盗用',
+      toastProtectCopy: '简历内容受版权保护，如需联系请点击「复制邮箱」按钮',
       backTop: '回到顶部 ↑',
       print: {
         highlights: 'CORE STRENGTHS / 核心优势',
@@ -193,6 +195,8 @@
       toastThemeLight: 'Switched to Light theme',
       toastThemeDark: 'Switched to Dark theme',
       footerKeys: 'Press [G] for 12-col grid · [ESC] to close modal',
+      footerRights: 'All Rights Reserved',
+      toastProtectCopy: 'Protected content — please use the Copy Email button',
       backTop: 'Back to top ↑',
       print: {
         highlights: 'CORE STRENGTHS',
@@ -268,7 +272,7 @@
   RT.renderCover = function (work, idx) {
     var title = RT.esc(RT.t(work.title));
     if (work.cover) {
-      return '<img src="' + RT.esc(work.cover) + '" alt="' + title + '" loading="lazy">';
+      return '<img src="' + RT.esc(work.cover) + '" alt="' + title + '" loading="lazy" draggable="false">';
     }
     var hue = Number(work.hue) || 210;
     var num = String(idx + 1).padStart(2, '0');
@@ -373,7 +377,7 @@
         '<div class="hero-foot g12">' +
           '<div class="hero-avatar">' +
             '<div class="avatar-frame">' +
-              '<img src="' + RT.esc(p.avatar) + '" alt="' + RT.esc(RT.t(p.name)) + '">' +
+              '<img src="' + RT.esc(p.avatar) + '" alt="' + RT.esc(RT.t(p.name)) + '" draggable="false">' +
               '<span class="avatar-tag">' + L.avatarTag + '</span>' +
             '</div>' +
           '</div>' +
@@ -618,7 +622,7 @@
         '</div>' +
       '</section>' +
       '<footer class="footer g12">' +
-        '<div class="footer-copy mono">© ' + RT.esc(d.meta.year) + ' ' + RT.esc(RT.t(p.name)) + ' · ' + RT.esc(RT.t(p.altName)) + '</div>' +
+        '<div class="footer-copy mono">© ' + RT.esc(d.meta.year) + ' ' + RT.esc(RT.t(p.name)) + ' · ' + RT.esc(L.footerRights) + '</div>' +
         '<div class="footer-keys mono">' + RT.esc(L.footerKeys) + '</div>' +
         '<div class="footer-top"><button type="button" class="pill" id="btnTop" data-magnetic>' + RT.esc(L.backTop) + '</button></div>' +
       '</footer>'
@@ -655,7 +659,7 @@
           '<p class="ps-tagline">' + RT.esc(RT.t(p.tagline)) + '</p>' +
           '<div class="ps-meta"><span>' + RT.esc(RT.t(p.status)) + '</span><span>' + RT.esc(RT.t(p.location)) + '</span><span>' + RT.esc(p.email) + '</span></div>' +
         '</div>' +
-        '<img class="ps-avatar" src="' + RT.esc(p.avatar) + '" alt="' + RT.esc(RT.t(p.name)) + '">' +
+        '<img class="ps-avatar" src="' + RT.esc(p.avatar) + '" alt="' + RT.esc(RT.t(p.name)) + '" draggable="false">' +
       '</div>';
 
     if (RT.role === 'sales') {
